@@ -1,0 +1,590 @@
+:root {
+    --primary-color: #0056D2; --bg-1: #f5f7fa; --bg-2: #0056D2; --bg-3: #003d9a; --text-color-light: #fff; --text-color-dark: #333;
+    --border-color: #ddd; --card-shadow: 0 4px 12px #0000001a; --border-radius-md: 8px;--border-radius-lg: 16px;
+}
+/* index.php */
+* {
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color-dark);
+    background-color: var(--bg-1);
+}
+main { margin-top: 0; padding-top: 0; }
+a {
+    text-decoration: none;
+    color: var(--bg-2);
+}
+ul {list-style: none;}
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--text-color-light);
+
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.search-bar {position: relative;}
+.search-bar input {
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    width: 380px;
+    border: 1px solid var(--border-color);
+    border-radius: 25px;
+    font-size: 1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+.nav-links a {
+    color: var(--text-color-dark);
+    font-weight: 500;
+}
+
+.register-btn,.explore-btn {color: var(--bg-2) !important;}
+.view-more-btn, .cta-button, .checkout-actions .btn, .course-link, .enroll-btn, .btn-sign-in, .btn-sign-up {
+    border: none;
+    cursor: pointer;
+}
+.view-more-btn, .checkout-actions .btn , .course-link, .btn-sign-in, .btn-sign-up {
+    background: var(--bg-2);
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    display: block;
+}
+.view-more-btn {margin: 0.75rem auto 0;}
+.view-more-btn a, .checkout-actions .btn, .course-link, .btn-sign-in, .btn-sign-up {color: var(--text-color-light);}
+
+.banner {
+    position: relative; 
+    color: var(--text-color-light); 
+    padding: 6rem 5%; 
+    display: flex;  
+    align-items: center;
+    justify-content: center;
+    text-align: center; 
+    background: linear-gradient(#00000080, #00000080), url('img/banner1.jpg') center; 
+}
+.banner-content h1 {
+    font-size: 3.2rem; 
+    font-weight: bold; 
+    line-height: 1.2; 
+}
+.banner-content p {
+    font-size: 1.3rem; 
+    margin-bottom: 1rem; 
+}
+
+.partner-bar {
+    font-size: 1.5rem; 
+    background-color: var(--bg-1);
+    padding: 2rem;
+    text-align: center; 
+}
+
+.partner-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  
+  .partner-logos img {
+    width: auto;
+    height: 40px; 
+    object-fit: contain;
+    max-width: 100%;
+  }
+  
+
+/* Vùng nền chung cho các phần */
+.banner-topic,
+.featured-courses,
+.free-courses,
+.enrolled-courses {
+    background-color: var(--bg-1);
+    padding: 4rem 5%;
+}
+
+.banner-topic h2,
+.featured-courses h2,
+.free-courses h2,
+.enrolled-courses h2 {
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Thẻ card bao bọc ảnh + nội dung */
+.role-card {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Ảnh ở trên, full width + height */
+.role-image {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.role-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Cắt ảnh cho đầy khung */
+    display: block;
+}
+
+/* Nội dung phía dưới ảnh */
+.role-info {
+    padding: 1.25rem;
+    flex: 1;
+}
+
+.role-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: #222;
+}
+
+.role-info p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.role-info a {
+    color: #0066ff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.role-info a:hover {
+    text-decoration: underline;
+}
+
+
+.course-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); 
+    gap: 1.25rem; 
+    max-width: 1400px; 
+    margin: 2rem auto; 
+}
+.course-card, .role-card, .checkout-course {
+    border-radius: var(--border-radius-lg); 
+    box-shadow: var(--card-shadow);
+    overflow: hidden; 
+    transition: transform 0.5s ease; 
+    display: flex;
+    flex-direction: column;
+}
+.course-card:hover, .role-card:hover {transform: translateY(-5px);}
+.course-card img, .checkout-course img {
+    width: 100%; 
+    height: 170px; 
+    object-fit: cover; 
+}
+.course-content {
+    padding: 1rem; 
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.course-details-top, .course-details-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.course-skills, .course-meta, .course-desc {font-size: 0.9rem;}
+.course-provider {font-size: 1rem;}
+
+.feedback {
+    background: var(--bg-1);
+    padding: 4rem 5%;
+    max-width: 100%;
+    margin: 0 auto;
+}
+.feedback h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.feedback-slider {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+.feedback-card {
+    background: var(--text-color-light);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem 1.25rem;
+    border-left: 5px solid var(--bg-2);
+}
+.feedback-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.feedback-content p {
+    font-style: italic;
+    color: var(--text-color-dark);
+}
+
+.cta-button , .enroll-btn{
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 6px;
+    background: #1976d2;
+    color: var(--text-color-light);
+}
+.cta-button:hover, .enroll-btn:hover {background: var(--bg-2);}
+.cta-block {
+    background: var(--bg-3);
+    color: var(--text-color-light);
+    padding: 3rem 5%;
+    display: flex;
+    justify-content: center;
+}
+.cta-content h2 {font-size: 2.2rem;}
+.cta-content p {margin-bottom: 1.5rem;}
+
+.main-footer {
+    background-color: #1C1D1F;
+    color: var(--text-color-light);
+    padding: 4rem;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-left: 10rem;
+    width: 1400px;
+    margin: 0 auto;
+}
+.footer-column a {
+    color: #999;
+    line-height: 2;
+}
+.copyright {
+    text-align: center;
+    padding-top: 2rem;
+}
+/* nganh_detail.php */
+.topic-hero {
+    background: var(--bg-1);
+    padding: 2.5rem 5%;
+    text-align: center;
+}
+.topic-hero h1 {
+    font-size: 2.2rem;
+    color: var(--bg-2);
+}
+.course-list-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+.course-list-section h2 {color: var(--bg-2);}
+.course-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.course-thumb {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--border-radius-md);
+}
+.course-list-info {flex: 1;}
+.course-title {
+    color: var(--bg-2);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+/* trangtonghop.php */
+.content-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 100%;
+    margin: auto;
+    justify-content: center; /* Căn giữa nội dung */
+}
+
+.content-row .course-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cột */
+    gap: 1.25rem;
+    flex: 3;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .content-row .course-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .content-row .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .content-row .course-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.menu-sidebar {
+    border-radius: var(--border-radius-md);
+    padding: 16px 8px;
+    box-shadow: var(--card-shadow);
+    flex: 1;
+}
+
+.menu-sidebar table {width: 100%;}
+
+.menu-sidebar th.theloai {
+    font-size: 1.3rem;
+    color: var(--bg-2);
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+}
+
+.menu-sidebar td a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.menu-sidebar td a:hover {
+    background: var(--bg-2);
+    color: var(--bg-1);
+}
+
+/* mon_detail.php */
+.detail-course {
+    max-width: 1400px;
+    margin: 40px auto;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    align-items: center;
+    background: var(--bg-1);
+    padding: 3rem 4rem;
+    gap: 9rem;
+}
+.detail-course-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 550px;
+}
+.detail-course-info h1 {
+    font-size: 2.3rem;  
+}
+.provider, .lesson-teacher, .lesson-time {
+    font-weight: 700;
+}
+.course-desc {font-size: 1.1rem;}
+.course-features {
+    display: flex;
+    gap: 0.7rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+.course-features span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--bg-2);
+    padding: 8px 14px;
+    border-radius: var(--border-radius-md);
+    background: #eaf1fb;
+}
+.course-features .divider {
+    background: none;
+    color: #c9c6c6;
+    font-size: 1.1rem;
+}
+.price {
+    color: var(--bg-2);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+}
+
+.detail-image img {
+    width: 500px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+}
+.detail-section {
+    max-width: 1000px;
+    margin: 2rem auto;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--card-shadow);
+    padding: 2.5rem;
+}
+.detail-section h2 {
+    color: var(--bg-2);
+    text-align: center;
+}
+.detail-outline li {
+    padding: 1rem ;
+    border-bottom: 1px solid var(--border-color);
+}
+.lesson-title {
+    font-weight: 500;   
+    font-size: 1.3rem;
+    color: var(--bg-2);
+}
+.lesson-desc {margin-top: 8px;}
+.lesson-info {
+    display: flex;
+    gap: 1rem;
+    margin-top: 20px;
+    font-size: 1rem;
+}
+/* checkout_test.php */
+.checkout-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+  align-items: center;
+}
+
+
+
+   html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Cho các vùng có width cố định co giãn lại */
+  .container,
+  .navbar,
+  .course-grid,
+  .role-cards,
+  .feedback,
+  .footer-grid,
+  .detail-course,
+  .content-row,
+  .detail-section {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+  
+  /* Fix đặc biệt cho .footer-grid */
+  .footer-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    padding-left: 16px !important;
+  }
+  
+  /* Fix .detail-course bị lệch do gap lớn */
+  .detail-course {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 16px;
+  }
+  
+  /* Fix ảnh trong detail-course */
+  .detail-image img {
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+  }
+  
+  /* Fix các layout dạng grid bị tràn */
+  .course-grid,
+  .feedback-slider,
+  .role-cards {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  /* Responsive cho màn hình nhỏ */
+  @media (max-width: 768px) {
+    .navbar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+  
+    .search-bar input {
+      width: 100%;
+    }
+  
+    .cta-block {
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+  
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .content-row {
+      flex-direction: column;
+    }
+  
+    .detail-section {
+      padding: 1.5rem;
+    }
+  }
+  
